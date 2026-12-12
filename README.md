@@ -17,7 +17,8 @@ Designed for administrative law, human rights, law and society, and public inter
   /plugin marketplace add Artorivs/legal-academic-skills
   /plugin install legal-academic-skills@legal-academic-skills
   ```
-- **Claude, ChatGPT or Gemini Projects:** paste [`project-import/PROJECT_INSTRUCTIONS.md`](project-import/PROJECT_INSTRUCTIONS.md) into the project's instructions and upload [`project-import/PROJECT_UPLOAD_BUNDLE.md`](project-import/PROJECT_UPLOAD_BUNDLE.md).
+- **ChatGPT:** [Install in a ChatGPT Project](#install-in-chatgpt) without a terminal.
+- **Claude or Gemini Projects:** paste [`project-import/PROJECT_INSTRUCTIONS.md`](project-import/PROJECT_INSTRUCTIONS.md) into the project's instructions and upload [`project-import/PROJECT_UPLOAD_BUNDLE.md`](project-import/PROJECT_UPLOAD_BUNDLE.md).
 
 Other routes are under [More ways to install](#more-ways-to-install).
 
@@ -79,6 +80,19 @@ The table above lists all fourteen. [`SKILL_INDEX.md`](SKILL_INDEX.md) arranges 
 ---
 
 ## More ways to install
+
+### Install in ChatGPT
+
+1. Open [ChatGPT](https://chatgpt.com/) and choose **New project** in the sidebar. Name it **Legal Academic Skills**.
+2. Open [the instructions](project-import/PROJECT_INSTRUCTIONS.md) and click **Copy raw file**. In the project, open **••• → Project settings → Instructions**, paste the text and save.
+3. Open [the workflow bundle](project-import/PROJECT_UPLOAD_BUNDLE.md), click **Download raw file** and upload the Markdown file to the project's sources.
+4. Start a chat inside the project and try this prompt.
+
+   > Find the source-verification workflow in the bundle. Without searching the web, check this claim against the supplied evidence. “The court held the rule invalid.” No judgment or citation is supplied.
+
+   Expect the assistant to flag the missing evidence and request the judgment or citation. If it cannot find the workflow, check that the bundle appears in the project sources and that the chat is inside the same project.
+
+To update, replace both the instructions and the bundle. GitHub changes do not sync automatically.
 
 ### Claude Code from a local clone
 
