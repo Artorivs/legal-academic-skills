@@ -1596,7 +1596,7 @@ Follow the author's numbering if they have one. Otherwise number drafts `vMAJOR.
 
 Make one version for each batch of work, not one for each small edit; edits made before the author has used the last version go into it. Do not reuse a number for different content once the author has received it. If the author asks for versions to be merged or renumbered, move the merged files to the archive, keep a table of old and new numbers in the folder and the decision register, say which file is current, and warn that a copy already downloaded under a reused number differs. Update links in the records.
 
-Keep the text that goes out separate from the change note, the tracked copy and the source checks, and label those as internal. Before a text leaves the project, follow `references/external-copy.md` in the `manuscript-review` skill.
+Keep the text that goes out separate from the change note, the tracked copy and the source checks, and label those as internal. Before a text leaves the project, run the outgoing-copy check in the `manuscript-review` skill.
 
 ## Handover contents
 
