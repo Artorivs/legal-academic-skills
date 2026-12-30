@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DEFAULT_PREFIXES = ["CL", "SRC", "D", "C", "AO", "DW"]
-PLACEHOLDER = re.compile(r"\[[A-Z /-]+\]")
+PLACEHOLDER = re.compile(r"\[[A-Z /-]+\]")  # a template row has one as its whole second cell
 
 
 def main() -> int:
@@ -53,7 +53,8 @@ def main() -> int:
             cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.lstrip().startswith("|") else []
             scan = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), line)  # IDs in code spans are examples
             matches = list(id_re.finditer(scan))
-            if cells and id_re.fullmatch(cells[0]) and not PLACEHOLDER.search(line):
+            if cells and id_re.fullmatch(cells[0]) and not (
+                    len(cells) > 1 and PLACEHOLDER.fullmatch(cells[1])):
                 row_id = cells[0]
                 defined[row_id].append(f"{rel}:{lineno}")
                 if re.search(r"\b(SUPERSEDED|WITHDRAWN)\b", line, re.IGNORECASE):

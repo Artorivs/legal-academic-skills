@@ -2,7 +2,7 @@
 """Screen a manuscript for text a human reader would not see but a model would.
 
 Checks .docx (hidden runs, tiny fonts, white or near-white text, comments, tracked
-deletions, document properties), .html/.htm (hidden elements, comments), and any text
+deletions, document properties, stored pictures or charts that are never displayed), .html/.htm (hidden elements, comments), and any text
 format for invisible Unicode (zero-width runs, bidirectional controls, tag characters)
 and phrases addressed to an AI or reviewer model.
 
@@ -17,6 +17,7 @@ Exit codes: 0 nothing found, 1 findings to review, 2 could not screen.
 """
 from __future__ import annotations
 
+import posixpath
 import re
 import sys
 import zipfile
@@ -62,6 +63,39 @@ def _is_light(hex_colour: str | None, background: str = "FFFFFF") -> bool:
     return hex_colour.upper() == background or min(r, g, b) >= 0xF0
 
 
+def undisplayed_objects(z: zipfile.ZipFile) -> list[str]:
+    """Pictures, charts and embedded files stored in the package but used by no part.
+
+    Follows relationships from the package root and counts one only if its ID is used in
+    the part that declares it, so that a chart left behind in a rebuilt file is reported.
+    """
+    names = set(z.namelist())
+    implicit = re.compile(r"/(styles|settings|theme|numbering|fontTable|webSettings|footnotes|endnotes|"
+                          r"comments\w*|people|customXml\w*|chartStyle|chartColorStyle|chartUserShapes|"
+                          r"diagram\w*|officeDocument|glossaryDocument|vbaProject)$")
+    used, queue = set(), [""]
+    while queue:
+        part = queue.pop()
+        folder, base = posixpath.split(part)
+        rels = posixpath.join(folder, "_rels", base + ".rels")
+        if rels not in names:
+            continue
+        body = z.read(part).decode("utf-8", "replace") if part else ""
+        for rel in ET.fromstring(z.read(rels)):
+            if rel.get("TargetMode") == "External":
+                continue
+            target = rel.get("Target", "")
+            target = target[1:] if target.startswith("/") else posixpath.normpath(posixpath.join(folder, target))
+            shown = not part or implicit.search(rel.get("Type", "")) or re.search(
+                r"""=["']%s["']""" % re.escape(rel.get("Id", "")), body)
+            if shown and target in names and target not in used:
+                used.add(target)
+                queue.append(target)
+    stored = re.compile(r"word/(media|charts|embeddings|diagrams)/[^/]+$")
+    aux = re.compile(r"word/charts/(style|colors)\d*\.xml$")
+    return [f"stored but not displayed: {n}" for n in sorted(names - used) if stored.match(n) and not aux.match(n)]
+
+
 def check_docx(path: Path) -> list[str]:
     findings = []
     with zipfile.ZipFile(path) as z:
@@ -98,6 +132,7 @@ def check_docx(path: Path) -> list[str]:
         for part in [n for n in names if n.startswith("docProps/") or n.startswith("customXml/")]:
             text = re.sub(r"<[^>]+>", " ", z.read(part).decode("utf-8", "replace"))
             findings += unicode_findings(text, part)
+        findings += undisplayed_objects(z)
         if any(n.endswith("vbaProject.bin") for n in names):
             findings.append("macros present (vbaProject.bin)")
     return findings

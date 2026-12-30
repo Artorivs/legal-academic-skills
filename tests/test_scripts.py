@@ -91,6 +91,36 @@ class ScriptTests(unittest.TestCase):
         self.assertIn("RETIRED   CL-002", result.stdout)
         self.assertNotIn("SRC-001: referenced", result.stdout)
 
+    def test_register_refs_keeps_rows_that_mention_a_marker(self):
+        (self.dir / "decision-register.md").write_text(
+            "| ID | Question |\n|---|---|\n"
+            "| D-001 | [QUESTION] |\n"
+            "| D-002 | Whether [SOURCE TO VERIFY] stays in drafts |\n"
+        )
+        (self.dir / "draft.md").write_text("See D-001 and D-002.\n")
+        result = run("check_register_refs.py", str(self.dir))
+        self.assertIn("UNDEFINED D-001", result.stdout)
+        self.assertNotIn("UNDEFINED D-002", result.stdout)
+
+    def test_hidden_text_check_flags_undisplayed_chart(self):
+        rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+        rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{}</Relationships>'
+        docx = self.dir / "b.docx"
+        with zipfile.ZipFile(docx, "w") as z:
+            z.writestr("_rels/.rels", rels.format(
+                f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="word/document.xml"/>'))
+            z.writestr("word/document.xml", f'<w:document {W_NS} xmlns:r="{rel}"><w:body><w:p><w:r>'
+                       '<w:t>Text.</w:t><w:drawing r:embed="rId1"/></w:r></w:p></w:body></w:document>')
+            z.writestr("word/_rels/document.xml.rels", rels.format(
+                f'<Relationship Id="rId1" Type="{rel}/image" Target="media/shown.png"/>'
+                f'<Relationship Id="rId2" Type="{rel}/chart" Target="charts/chart1.xml"/>'))
+            z.writestr("word/media/shown.png", b"")
+            z.writestr("word/charts/chart1.xml", "<c/>")
+        result = run("hidden_text_check.py", str(docx))
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn("stored but not displayed: word/charts/chart1.xml", result.stdout)
+        self.assertNotIn("shown.png", result.stdout)
+
     def test_hidden_text_check_flags_hidden_instruction(self):
         docx = make_docx(self.dir / "a.docx")
         result = run("hidden_text_check.py", str(docx))

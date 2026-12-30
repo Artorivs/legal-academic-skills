@@ -22,6 +22,8 @@ Record which applies, per source:
 - `user-supplied source`: text, file, or extract supplied by the user.
 - `source missing`: not available.
 
+Before recording `source missing`, or asking the author for a document, search what the project already holds, including any folder of extracted text. Search by author, by title and by words from the text, because file names can carry the wrong author or year; read the title page for the metadata. Record the folders searched.
+
 With no source, produce a verification queue only: the proposition, the citation, and the exact check needed. Never assess support, holdings, quotations, pinpoints, or current status from memory, however familiar the authority seems.
 
 ## Procedure
@@ -60,6 +62,25 @@ Use separate fields; do not compress them into one score.
 - **Confidence:** a short note on what remains uncertain.
 
 `Not found` is not `Contradicted`. A failed search establishes only that the specified search did not find an item. Do not use `Verified` to mean that every interpretation based on the source is true; preserve disputed readings as disputed.
+
+## Read before characterising
+
+An abstract, a title or another author's description is enough to list a source as a lead. It is not enough to say what the source found, what its variables mean or how it differs from the draft. Where only the abstract is available, mark the source `Partly inspected`, say so in the verification record, attribute no more than the abstract states, and rest no contrast or claim of contribution on it. Ask the author for the full text.
+
+For an empirical study, check in the full text before describing it:
+
+- **the measure:** what was counted. A label such as "compliance" may stand for one narrow indicator, such as whether a form was filed on time; the draft names the indicator;
+- **the sample:** place, period and level;
+- **the inference:** correlation or cause, in the authors' own terms;
+- **the reach:** whether the finding concerns the institution the draft discusses, or a neighbouring one.
+
+## Access dates
+
+Give the date on which the page was actually opened, taken from the project's records or stated by the author. Never move a date to make research look earlier, and never fill one in from a general recollection that a page was seen "around then". Where neither a record nor the author fixes the date, use the date of the present check. Check that the date is not earlier than the page's own publication or revision date.
+
+## Before recommending a source
+
+Relevance of title is not a reason to recommend a source. Check the journal or publisher first. Do not recommend work from an outlet with a documented record of predatory publishing, or one the author has excluded; where the standing of an outlet is disputed, say so and leave the choice to the author.
 
 ## Remediation follows salience
 

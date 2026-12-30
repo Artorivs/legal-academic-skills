@@ -1,6 +1,6 @@
 ---
 language: Chinese (zh)
-last_checked: 2026-11-03
+last_checked: 2026-11-03 (sections under Register added 2026-12-30)
 checked_by: Claude (selected items only; see notes)
 ---
 
@@ -49,6 +49,14 @@ CNKI (中国知网) for mainland journals; 月旦知識庫 and the Airiti Librar
 ## Register
 
 Scholarly Chinese is not the register of 司法解释, government reports, or court judgments. Avoid importing bureaucratic or policy language (for example 抓手, 赋能, 顶层设计, 高质量发展 used as analysis) unless the text is analysing that language. Keep one term per concept throughout (for example 个人信息 or 个人数据, not both).
+
+**Written, not spoken.** Formal scholarly text is 书面语. Replace colloquial verbs and connectives and spoken word order: 法院没理这个问题 becomes 法院未回应这一问题; 把, 用它 and 只 often become 将, 以此 and 仅. Turn rhetorical questions in the body into statements; the research question itself may stay a question. Written does not mean bureaucratic, and it does not mean long.
+
+**Classical colouring (文言笔调): only when the author or the genre asks for it.** A light touch means a few function words and compressed clauses, such as 何以, 惟, 故, 皆为, 有待 and 不免. Where the author gives a share of the text, treat it as a ceiling, not a target to fill. Spread the changes; do not cluster them in one paragraph.
+
+**Set phrases (成语): the same condition.** Use one only where it says exactly what the plain wording said, in fewer or no more words, and never in strings. Check the meaning as well as the sound: 有据可查 (there is a record to consult) is not 有理有据 (the reasoning is sound).
+
+**Where neither belongs.** Keep to plain wording in definitions, research questions, statements of law, tables, quotations, and accounts of what another author found. After the pass, compare the text with the previous version and confirm that no claim, qualification, number or citation has changed. Report the changes as a before-and-after table so the author can reverse any one of them.
 
 ## Drift-prone terms
 
