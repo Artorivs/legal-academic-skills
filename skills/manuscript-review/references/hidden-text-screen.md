@@ -5,7 +5,7 @@ Manuscripts circulated for review, examination, or comment can contain text a hu
 ## What to look for
 
 - Text formatted to be invisible: white or background-coloured, very small (4pt or less), hidden, condensed, or placed off the page.
-- Content outside the visible body: comments, tracked deletions, document properties and custom metadata, alt text, field codes, text boxes, headers and footers that never display.
+- Content outside the visible body: comments, tracked deletions, document properties and custom metadata, alt text, field codes, text boxes, headers and footers that never display, and pictures or charts stored in the file but not shown.
 - Invisible Unicode: zero-width characters in runs, bidirectional controls, Unicode tag characters, and homoglyph words mixing scripts.
 - In HTML or email: hidden elements, `display:none`, zero opacity, off-screen positioning, and comments.
 - Any passage addressed to an AI, a reviewer model, or "the assistant".

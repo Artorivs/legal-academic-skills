@@ -41,6 +41,7 @@ Other routes are under [More ways to install](#more-ways-to-install).
 | Shorten or restructure | "Cut this to 10,000 words without losing the argument." | Restructured text and a log of every move | `manuscript-consolidation` |
 | Map the literature | "What has the field said about X, and where do I fit?" | A map of positions and gaps | `literature-synthesis` |
 | Write or translate in another language | "Translate this into Chinese for a Hong Kong readership." | Text plus a glossary and translator's notes | `multilingual-legal-writing` |
+| Check a copy before sending it out | "Check this file before I send it to an outside reader." | Internal wording, hidden objects and open gaps to clear, and the one file to send | `manuscript-review` |
 | Pick up a long project | "Read the handover and tell me where we are." | Current state, next three actions, updated records | `project-continuity` |
 | Fix my method before evidence arrives | "Write a protocol for reading the inquiry report when it is published." | A dated protocol or codebook | `anticipatory-analysis` |
 | Not sure | "What should I do next with this draft?" | The workflows to use, in order | `academic-project-router` |
@@ -132,7 +133,7 @@ bash scripts/install-agent-skills.sh /path/to/your/agent/skills
 | `docs/how-it-works.md` | Diagrams of routing, workflows, shared standards, the check, the adversarial cycle and project records, with the reasons for each design choice |
 | `docs/labels.md` | Every label the answers use, in plain words |
 | `docs/compatibility.md` | What has been checked on each platform |
-| `scripts/` | Validator, installer, bundle builder, and helpers: `extract_docx.py` (body and footnotes), `integrity_manifest.py` (fixed-fact diff), `check_register_refs.py` (record IDs), `hidden_text_check.py` (hidden text in manuscripts) |
+| `scripts/` | Validator, installer, bundle builder, and helpers: `extract_docx.py` (body and footnotes), `integrity_manifest.py` (fixed-fact diff), `check_register_refs.py` (record IDs), `hidden_text_check.py` (hidden text and undisplayed objects in manuscripts) |
 | `tests/` | Structure tests and script tests |
 
 ## Validation

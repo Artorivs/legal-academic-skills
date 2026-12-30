@@ -36,6 +36,28 @@ Notable changes to this project are recorded here. Follow a consistent release f
 - Root `.plugin` stub (unrecognised by Claude Code and out of date).
 - README-SUPPLEMENTAL.md.
 
+## 0.5.0 — 2026-12-30
+
+Rules for sources known only in part, for tone on request, and for copies that leave the project.
+
+### Added
+
+- `manuscript-review`: `references/external-copy.md`, a check on the exact file sent to an outside reader (working language, unresolved gaps, private matters, fitting the text to its reader, undisplayed objects).
+- `source-verification`: search the project's own files before calling a source missing; read before characterising, with what to check in an empirical study; access dates only from a record or the author; check the outlet before recommending a source.
+- `project-continuity`: draft versions, batching small edits, merging and renumbering.
+- Chinese pack: written register, and conditions for light classical colouring and set phrases.
+- `hidden_text_check.py` reports pictures, charts and embedded files stored in a .docx but not displayed.
+- Two automated eval cases.
+
+### Changed
+
+- `academic-legal-drafting`: a requested tone changes wording only, and applies to one document unless the author says otherwise.
+- The project instructions carry the same rules in short form.
+
+### Fixed
+
+- `check_register_refs.py` no longer treats a filled row as an unfilled template because its text mentions a marker such as `[SOURCE TO VERIFY]`.
+
 ## 0.4.0 — 2026-11-23
 
 Stricter prose rules, applied by every workflow that writes, checks or reviews prose.

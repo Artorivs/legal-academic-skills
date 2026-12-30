@@ -36,6 +36,18 @@ Identify the target change, affected records, dependent claims and sections, and
 
 After a substantive change, update the relevant draft, claim/source register, argument map, glossary, decision/correction register, and handover as appropriate. Do not claim a record was updated unless it was actually changed.
 
+## Draft versions
+
+Follow the author's numbering if they have one. Otherwise number drafts `vMAJOR.MINOR.PATCH`:
+
+- **MAJOR:** a new question, thesis or structure, or a stage the author declares;
+- **MINOR:** added or removed content, such as a definition, a section, an argument or a new source that carries one;
+- **PATCH:** corrections, citation details and polish that leave the argument as it was.
+
+Make one version for each batch of work, not one for each small edit; edits made before the author has used the last version go into it. Do not reuse a number for different content once the author has received it. If the author asks for versions to be merged or renumbered, move the merged files to the archive, keep a table of old and new numbers in the folder and the decision register, say which file is current, and warn that a copy already downloaded under a reused number differs. Update links in the records.
+
+Keep the text that goes out separate from the change note, the tracked copy and the source checks, and label those as internal. Before a text leaves the project, run the outgoing-copy check in the `manuscript-review` skill.
+
 ## Handover contents
 
 Record project title and date; research question and current thesis; scope/method; current stage; file reading order; authoritative record paths; settled decisions by ID; important corrections and downstream status; unresolved adversarial objections; priority evidence gaps and documents wanted; most recent changes; next three actions; and any assumptions about tool/source access. Keep it short enough to be useful and precise enough for a cold start.

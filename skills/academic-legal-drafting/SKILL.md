@@ -32,6 +32,8 @@ These rules apply to every skill that writes or revises prose, and every check a
 - **No route maps or signposting.** Let the headings and the argument show the structure. Leave out the route-map paragraph ("This article proceeds in four parts"), unless the venue requires one; then keep it to one sentence. Leave out "as discussed above", "see below" and "as will be shown", unless the reader must find where a defined term or a load-bearing step was established. A cross-reference that remains must point to a place that exists in the current draft.
 - **No numbered points in prose.** Avoid "first… second… third…" and announced counts ("three considerations explain this"). State how each point relates to the one before. The one exception is the article's own principal proposed model, such as a test or set of criteria that the article advances and returns to: number or label its elements once and use the same labels throughout.
 
+**When the author asks for a tone** (more formal, lighter, more classical), change only the wording. The prose rules still hold: an ornament that adds a word without a job, blurs a definition or strengthens a claim is not used. A tone asked for in one document is not a standing rule for others unless the author says so.
+
 Use British English by default. Do not imitate a named scholar's distinctive style.
 
 When writing in a language other than British English, or for a readership in another legal system, follow the `multilingual-legal-writing` skill and its language pack for script, variety, register and jurisdiction-specific terminology.
